@@ -1,24 +1,24 @@
-import random
+# Импорт функции получения случайных чисел
+# из модуля random.
+from random import randint
 
+# Получаем случайное число в диапазоне от 1 до 100.
+number = randint(1, 100)
+print('Угадайте число от 1 до 100')
 
-def guess_the_number():
-    number = random.randint(1, 100)
-    print("Угадай число от 1 до 100!")
+while True:
+    # Получаем число от пользователя и сохраняем его в переменную.
+    guess = int(input('Введите число: '))
 
-    while True:
-        try:
-            guess = int(input("Твое предположение: "))
-            if guess < number:
-                print("Больше!")
-            elif guess > number:
-                print("Меньше!")
-            else:
-                print("Поздравляю! Ты угадал!")
-                break
-        except ValueError:
-            print("Введи число!")
-
-
-if __name__ == "__main__":
-    guess_the_number()
-# This is a simple guess the number game
+    # Если число меньше загаданного...
+    if guess < number:
+        # ...выводим сообщение.
+        print('Ваше число меньше того, что загадано.')
+    elif guess > number:
+        # ...выводим сообщение.
+        print('Ваше число больше того, что загадано.')
+    elif guess == number:
+        # ...прерываем выполнение программы и...
+        break
+# ...выводим сообщение.
+print('Отличная интуиция! Вы угадали число :)')
